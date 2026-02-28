@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Menu, X, ShoppingCart, UtensilsCrossed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import { useCart } from "@/context/CartContext";
 
 const navItems = [
   { label: "Home", path: "/" },
@@ -15,6 +16,7 @@ const navItems = [
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const { totalItems } = useCart();
 
   return (
     <nav className="sticky top-0 z-50 bg-card/90 backdrop-blur-lg border-b border-border/50">
@@ -39,10 +41,21 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" className="relative">
-            <ShoppingCart className="h-5 w-5" />
-            <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center">2</span>
-          </Button>
+          <Link to="/cart">
+            <Button variant="ghost" size="icon" className="relative">
+              <ShoppingCart className="h-5 w-5" />
+              {totalItems > 0 && (
+                <motion.span
+                  key={totalItems}
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center"
+                >
+                  {totalItems}
+                </motion.span>
+              )}
+            </Button>
+          </Link>
           <Link to="/login">
             <Button variant="outline" size="sm" className="hidden sm:inline-flex">Login</Button>
           </Link>
